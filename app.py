@@ -15,10 +15,13 @@ from langchain_core.prompts import ChatPromptTemplate
 
 load_dotenv()
 
-GROQ_API_KEY = os.getenv("GROQ_API_KEY")
+try:
+    GROQ_API_KEY = st.secrets["GROQ_API_KEY"]
+except (KeyError, FileNotFoundError):
+    GROQ_API_KEY = os.getenv("GROQ_API_KEY")
 
 if not GROQ_API_KEY:
-    st.error("Groq API key not found. Please configure it in your .env file.")
+    st.error("Groq API key not found. Please configure it in Streamlit Secrets.")
     st.stop()
 
 
